@@ -1,0 +1,443 @@
+/* Reset e configurações gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #ffffff;
+    min-height: 100vh;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #00d4aa 0%, #00c9ff 100%);
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.btn-voltar {
+    position: absolute;
+    left: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    text-decoration: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-voltar:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-50%) scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: white;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    font-weight: 700;
+}
+
+header h3 {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 400;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Container principal */
+.comentarios-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem 2rem;
+}
+
+/* Seção de filtro */
+.filtro-comentarios {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 212, 170, 0.2);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.filtro-comentarios form {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.filtro-comentarios label {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 1rem;
+}
+
+.filtro-comentarios select {
+    padding: 0.75rem 1rem;
+    border: 2px solid #e1f5f3;
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: white;
+    color: #2c3e50;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 200px;
+}
+
+.filtro-comentarios select:focus {
+    outline: none;
+    border-color: #00d4aa;
+    box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.1);
+}
+
+.filtro-comentarios select:hover {
+    border-color: #00c9ff;
+}
+
+/* Wrapper para comentários e formulário lado a lado */
+.main-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+/* Seção de comentários */
+.lista-comentarios {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 212, 170, 0.2);
+}
+
+.lista-comentarios h2 {
+    color: #2c3e50;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #00d4aa;
+}
+
+.comentario-card {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid #00d4aa;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.comentario-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 6px 20px rgba(0, 212, 170, 0.15);
+}
+
+.comentario-card p {
+    margin-bottom: 0.8rem;
+    color: #34495e;
+    line-height: 1.6;
+}
+
+.comentario-card p:last-of-type {
+    margin-bottom: 1rem;
+}
+
+.comentario-card strong {
+    color: #00a085;
+    font-weight: 600;
+}
+
+/* Botão de excluir */
+.comentario-card form {
+    margin: 0;
+}
+
+.btn-excluir {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(231, 76, 60, 0.3);
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+
+.btn-excluir:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.4);
+}
+
+/* Seção do formulário */
+.form-comentario {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 212, 170, 0.2);
+    height: fit-content;
+    position: sticky;
+    top: 2rem;
+}
+
+.form-comentario h2 {
+    color: #2c3e50;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #00d4aa;
+}
+
+.form-comentario label {
+    display: block;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.form-comentario select,
+.form-comentario input,
+.form-comentario textarea {
+    width: 100%;
+    padding: 0.6rem;
+    border: 2px solid #e1f5f3;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    background-color: white;
+    margin-bottom: 1rem;
+}
+
+.form-comentario select:focus,
+.form-comentario input:focus,
+.form-comentario textarea:focus {
+    outline: none;
+    border-color: #00d4aa;
+    box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.1);
+}
+
+.form-comentario textarea {
+    resize: vertical;
+    min-height: 80px;
+    font-family: inherit;
+}
+
+.form-comentario button {
+    background: linear-gradient(135deg, #00d4aa 0%, #00c9ff 100%);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 212, 170, 0.3);
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+.form-comentario button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 212, 170, 0.4);
+}
+
+/* Mensagem quando não há comentários */
+.lista-comentarios > p {
+    text-align: center;
+    color: #666;
+    font-size: 1.1rem;
+    padding: 2rem;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border: 2px dashed #ddd;
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+    .main-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .form-comentario {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 1.5rem 1rem;
+    }
+    
+    .btn-voltar {
+        position: static;
+        display: inline-block;
+        transform: none;
+        margin-bottom: 1rem;
+    }
+    
+    .btn-voltar:hover {
+        transform: scale(1.05);
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    header h3 {
+        font-size: 1rem;
+    }
+    
+    .comentarios-container {
+        padding: 0 1rem 2rem;
+    }
+    
+    .lista-comentarios,
+    .form-comentario {
+        padding: 1.5rem;
+    }
+    
+    .lista-comentarios h2,
+    .form-comentario h2 {
+        font-size: 1.5rem;
+    }
+    
+    .comentario-card {
+        padding: 1rem;
+        padding-top: 3rem;
+    }
+    
+    .filtro-comentarios form {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .filtro-comentarios select {
+        min-width: auto;
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .comentario-card {
+        padding: 1rem;
+        padding-top: 3rem;
+    }
+    
+    .form-comentario {
+        padding: 1rem;
+    }
+}
+
+/* Animações de entrada */
+.filtro-comentarios {
+    animation: fadeInDown 0.5s ease forwards;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.comentario-card {
+    animation: fadeInLeft 0.6s ease forwards;
+}
+
+.comentario-card:nth-child(3) {
+    animation-delay: 0.1s;
+}
+
+.comentario-card:nth-child(4) {
+    animation-delay: 0.2s;
+}
+
+.comentario-card:nth-child(5) {
+    animation-delay: 0.3s;
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.form-comentario {
+    animation: fadeInRight 0.6s ease forwards;
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #00d4aa;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #00a085;
+}

@@ -1,0 +1,251 @@
+/* Reset e configurações gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #ffffff;
+    min-height: 100vh;
+    color: #333;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, #00d4aa 0%, #00c9ff 100%);
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.btn-voltar {
+    position: absolute;
+    left: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    text-decoration: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-voltar:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-50%) scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.header-title {
+    font-size: 2.5rem;
+    color: white;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    font-weight: 700;
+}
+
+.header-subtitle {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 400;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Container principal */
+.meus-pedidos-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 2rem 2rem;
+}
+
+/* Cards dos pedidos */
+.pedido-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.pedido-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #00d4aa 0%, #00c9ff 100%);
+}
+
+.pedido-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.pedido-id {
+    color: #2c3e50;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #ecf0f1;
+}
+
+.pedido-info {
+    margin-bottom: 0.8rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #34495e;
+}
+
+.pedido-label {
+    font-weight: 600;
+    color: #00a085;
+    display: inline-block;
+    min-width: 120px;
+}
+
+.pedido-info:last-child {
+    margin-bottom: 0;
+}
+
+/* Mensagem quando não há pedidos */
+.nenhum-pedido-msg {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #666;
+    background: #f8f9fa;
+    padding: 3rem 2rem;
+    border-radius: 15px;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    margin-top: 2rem;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .header {
+        padding: 1.5rem 1rem;
+    }
+    
+    .btn-voltar {
+        position: static;
+        display: inline-block;
+        transform: none;
+        margin-bottom: 1rem;
+    }
+    
+    .btn-voltar:hover {
+        transform: scale(1.05);
+    }
+    
+    .header-title {
+        font-size: 2rem;
+    }
+    
+    .header-subtitle {
+        font-size: 1rem;
+    }
+    
+    .meus-pedidos-container {
+        padding: 0 1rem 2rem;
+    }
+    
+    .pedido-card {
+        padding: 1rem;
+    }
+    
+    .pedido-id {
+        font-size: 1.2rem;
+    }
+    
+    .pedido-label {
+        min-width: 100px;
+        font-size: 0.9rem;
+    }
+    
+    .pedido-info {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-title {
+        font-size: 1.8rem;
+    }
+    
+    .pedido-label {
+        display: block;
+        margin-bottom: 0.2rem;
+        min-width: auto;
+    }
+    
+    .pedido-info {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Animações de entrada */
+.pedido-card {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.pedido-card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.pedido-card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.pedido-card:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Efeitos de hover melhorados */
+.pedido-card:hover .pedido-id {
+    color: #00b894;
+    transition: color 0.3s ease;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}

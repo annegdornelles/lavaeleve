@@ -1,0 +1,19 @@
+{
+    "name": "gabri/lavanderia",
+    "description": "lavanderia",
+    "autoload": {
+        "psr-4": {
+             "Model\\": "src/model/",
+              "Controller\\": "src/controller/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Anne G. Rufino Dornelles",
+            "email": "gabrielleannerd@gmail.com"
+        }
+    ],
+    "require": {
+        "twbs/bootstrap": "5.3.8"
+    }
+}
